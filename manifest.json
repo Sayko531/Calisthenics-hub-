@@ -1,0 +1,20 @@
+
+{
+  "name": "CALISTHENICS HUB",
+  "short_name": "Calisthenics",
+  "description": "Your personal calisthenics training app — upgraded with timer, feelings & backup",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c100e",
+  "theme_color": "#0c100e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

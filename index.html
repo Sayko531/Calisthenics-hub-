@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Your personal calisthenics training hub — upgraded">
+  <title>CALISTHENICS HUB</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">CH</span><span>CALISTHENICS<small>HUB</small></span></a>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span data-i18n="navHome">Overview</span></button>
+        <button class="nav-link" data-page="workouts"><span class="nav-icon">▦</span><span data-i18n="navWorkouts">Workouts</span></button>
+        <button class="nav-link" data-page="progress"><span class="nav-icon">↗</span><span data-i18n="navProgress">Progress</span></button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◎</span><span data-i18n="navProfile">My profile</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label" data-i18n="preferences">PREFERENCES</div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span data-i18n="navSettings">Settings</span></button>
+        <div class="sidebar-tip"><span class="tip-dot"></span><div><b data-i18n="stayConsistent">Stay consistent</b><small data-i18n="smallSteps">Small steps build strength.</small></div></div>
+        <div class="side-user"><div class="avatar" id="sideAvatar">A</div><div class="user-meta"><b id="sideName">Athlete</b><small data-i18n="personalSpace">Personal space</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" data-i18n-aria="openMenu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><b id="pageLabel">/ Overview</b></div>
+        <div class="top-actions">
+          <span class="online-pill"><i></i><span data-i18n="systemOnline">SYSTEM ONLINE</span></span>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" data-i18n-aria="toggleTheme">☼</button>
+          <button class="profile-chip" data-page="profile"><span class="avatar small" id="topAvatar">A</span><span id="topName">Athlete</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-home">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" data-i18n="personalTraining">YOUR PERSONAL TRAINING SPACE</p>
+              <h1><span data-i18n="welcome">Welcome back,</span> <em id="welcomeName">Athlete</em></h1>
+              <p class="muted" data-i18n="welcomeSub">Build strength through consistency. One session at a time.</p>
+            </div>
+            <div class="date-card"><span class="date-icon">◷</span><div><small data-i18n="today">TODAY</small><b id="todayDate">—</b></div></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span data-i18n="yourDay">YOUR DAY</span><span class="stat-icon">◷</span></div><strong id="dayNumber">Day 1</strong><small data-i18n="journeyDay">of your journey</small></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="workoutsDone">WORKOUTS DONE</span><span class="stat-icon">▦</span></div><strong id="totalWorkouts">0</strong><small data-i18n="completedSessions">completed sessions</small></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="currentStreak">CURRENT STREAK</span><span class="stat-icon">✦</span></div><strong id="streak">0 days</strong><small data-i18n="keepMomentum">Keep your momentum</small></article>
+          </div>
+
+          <div class="home-grid">
+            <section class="surface today-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="todaysProgram">TODAY'S PROGRAM</p>
+                  <h2 id="planTitle">Loading...</h2>
+                  <p id="phaseInfo" class="muted" style="margin:4px 0 0; font-size:14px;"></p>
+                </div>
+                <span id="planBadge" class="tag">WORKOUT</span>
+              </div>
+              <p id="planDescription" class="muted description"></p>
+              <div class="progress-head"><span data-i18n="dailyProgress">Daily progress</span><b id="progressText">0%</b></div>
+              <div class="progress-track"><div id="progressBar"></div></div>
+              <div id="taskList" class="task-list"></div>
+
+              <div id="completeExtras" class="complete-extras" style="display:none;">
+                <p class="eyebrow" data-i18n="feelingTitle">How did it feel?</p>
+                <div class="feeling-row">
+                  <button type="button" class="feeling-btn" data-feeling="great" data-i18n="great">😊 Great</button>
+                  <button type="button" class="feeling-btn" data-feeling="good" data-i18n="good">🙂 Good</button>
+                  <button type="button" class="feeling-btn" data-feeling="okay" data-i18n="okay">😐 Okay</button>
+                  <button type="button" class="feeling-btn" data-feeling="tired" data-i18n="tired">😫 Tired</button>
+                </div>
+                <p class="eyebrow" style="margin-top:12px" data-i18n="energyLevel">Energy level (1-5)</p>
+                <div class="energy-row">
+                  <button type="button" class="energy-btn" data-energy="1">1</button>
+                  <button type="button" class="energy-btn" data-energy="2">2</button>
+                  <button type="button" class="energy-btn" data-energy="3">3</button>
+                  <button type="button" class="energy-btn" data-energy="4">4</button>
+                  <button type="button" class="energy-btn" data-energy="5">5</button>
+                </div>
+                <textarea id="dayNote" class="field" rows="2" placeholder="Optional note (e.g. energy, form, how body felt)"></textarea>
+              </div>
+
+              <button id="completeButton" class="primary-btn full-btn">COMPLETE TODAY'S PLAN</button>
+              <p id="saveMessage" class="feedback" aria-live="polite"></p>
+            </section>
+
+            <div class="right-stack">
+              <section class="surface week-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="yourRoutine">YOUR ROUTINE</p>
+                    <h2 data-i18n="thisWeek">This week</h2>
+                  </div>
+                  <span class="mini-icon">▦</span>
+                </div>
+                <div id="weekStrip" class="week-strip"></div>
+                <div class="week-foot"><span data-i18n="weeklyConsistency">Weekly consistency</span><b id="weekPercent">0%</b></div>
+              </section>
+
+              <section class="surface coach-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="voiceAssistant">VOICE ASSISTANT</p>
+                    <h2 data-i18n="workoutCoach">Workout coach</h2>
+                  </div>
+                  <span class="coach-orb">♫</span>
+                </div>
+                <p class="muted" data-i18n="coachDescription">Get spoken guidance through today's exercise list.</p>
+                <select id="voiceSelect" class="field"><option value="">Default device voice</option></select>
+                <div class="coach-controls">
+                  <button id="startCoach" class="primary-btn">▶ <span data-i18n="start">Start</span></button>
+                  <button id="nextExercise" class="outline-btn" data-i18n="next">Next</button>
+                  <button id="restButton" class="outline-btn" data-i18n="restButton">60s Rest</button>
+                  <button id="autoRestToggle" class="outline-btn">Auto Rest: Off</button>
+                  <button id="stopCoach" class="outline-btn" data-i18n="stop">Stop</button>
+                </div>
+                <div class="timer-row">
+                  <b id="timer">READY</b>
+                  <span id="coachMessage" class="muted" data-i18n="coachReady">Your coach is ready.</span>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="surface">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</p>
+                  <h2 data-i18n="recentActivity">Recent activity</h2>
+                </div>
+                <button class="text-btn" data-page="progress" data-i18n="viewAll">View all ↗</button>
+              </div>
+              <div id="historyList" class="history-list"></div>
+            </section>
+            <section class="surface advice-card">
+              <p class="eyebrow" data-i18n="dailyReminder">DAILY REMINDER</p>
+              <h2 data-i18n="todaysAdvice">Today's advice</h2>
+              <p id="dailyAdvice" class="muted"></p>
+              <div class="quote-mark">“</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-workouts">
+          <div class="page-intro">
+            <p class="eyebrow" data-i18n="trainingLibrary">TRAINING LIBRARY</p>
+            <h1 data-i18n="workoutLibrary">Workout library</h1>
+            <p class="muted" data-i18n="librarySub">Explore your weekly plan and learn the movements.</p>
+          </div>
+          <div id="workoutLibrary" class="library-grid"></div>
+          <section class="surface exercise-library">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="movementGuide">MOVEMENT GUIDE</p>
+                <h2 data-i18n="exerciseBasics">Exercise basics</h2>
+              </div>
+            </div>
+            <div id="exerciseGuides" class="guide-grid"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-progress">
+          <div class="page-intro">
+            <p class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</p>
+            <h1 data-i18n="progressTitle">Progress overview</h1>
+            <p class="muted" data-i18n="progressSub">A record of your consistency, not a competition.</p>
+          </div>
+          <div class="stats-grid progress-stats">
+            <article class="stat-card"><div class="stat-top"><span data-i18n="completedWorkouts">COMPLETED WORKOUTS</span><span class="stat-icon">▦</span></div><strong id="progressTotal">0</strong></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="activeStreak">ACTIVE STREAK</span><span class="stat-icon">✦</span></div><strong id="progressStreak">0</strong></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="daysTracked">DAYS TRACKED</span><span class="stat-icon">◷</span></div><strong id="daysTracked">0</strong></article>
+          </div>
+
+          <section class="surface">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="achievements">ACHIEVEMENTS</p>
+                <h2 data-i18n="badgesEarned">Badges earned</h2>
+              </div>
+            </div>
+            <div id="achievements" class="achievements-grid"></div>
+          </section>
+
+          <section class="surface">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="history">HISTORY</p>
+                <h2 data-i18n="allActivity">All activity</h2>
+              </div>
+            </div>
+            <div id="fullHistory" class="history-list"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-profile">
+          <div class="page-intro">
+            <p class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</p>
+            <h1 data-i18n="myProfile">My profile</h1>
+            <p class="muted" data-i18n="profileSub">Your training space, your pace.</p>
+          </div>
+          <section class="surface profile-card">
+            <div class="profile-hero">
+              <div class="avatar profile-avatar" id="profileAvatar">A</div>
+              <div>
+                <h2 id="profileDisplayName">Athlete</h2>
+                <p class="muted" data-i18n="calisthenicsAthlete">Calisthenics athlete</p>
+              </div>
+            </div>
+            <div class="profile-fields">
+              <label><span data-i18n="displayName">Display name</span><input class="field" id="nameInput" maxlength="24" placeholder="Athlete"></label>
+              <label><span data-i18n="experience">Experience level</span>
+                <select class="field" id="levelInput">
+                  <option value="beginner" data-i18n="beginner">Beginner</option>
+                  <option value="intermediate" data-i18n="intermediate">Intermediate</option>
+                  <option value="advanced" data-i18n="advanced">Advanced</option>
+                </select>
+              </label>
+              <button class="primary-btn" id="saveProfile" data-i18n="saveProfile">Save profile</button>
+              <p class="feedback" id="profileMessage"></p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-intro">
+            <p class="eyebrow" data-i18n="preferences">PREFERENCES</p>
+            <h1 data-i18n="settingsTitle">Settings</h1>
+            <p class="muted" data-i18n="settingsSub">Make the hub feel like yours.</p>
+          </div>
+          <section class="surface settings-card">
+            <div class="setting-row">
+              <div><b data-i18n="appearance">Appearance</b><p class="muted" data-i18n="appearanceSub">Choose a comfortable theme.</p></div>
+              <select class="field compact-field" id="themeSelect">
+                <option value="dark" data-i18n="darkMode">Dark mode</option>
+                <option value="light" data-i18n="lightMode">Light mode</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div><b data-i18n="language">Language</b><p class="muted" data-i18n="languageSub">Choose your app language.</p></div>
+              <select class="field compact-field" id="languageSelect">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="uz">O‘zbekcha</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div><b data-i18n="dataStorage">Progress storage</b><p class="muted" data-i18n="storageSub">Your progress is stored on this device.</p></div>
+              <span class="storage-pill"><i></i><span data-i18n="localStorage">Local storage</span></span>
+            </div>
+            <div class="setting-row">
+              <div><b data-i18n="backupRestore">Backup &amp; Restore</b><p class="muted" data-i18n="backupDescription">Export or import your progress data.</p></div>
+              <div class="backup-buttons">
+                <button id="exportBtn" class="outline-btn" data-i18n="exportJson">Export JSON</button>
+                <button id="importBtn" class="outline-btn" data-i18n="importJson">Import JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display:none">
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+      <footer class="app-footer"><span>CALISTHENICS HUB <b>© 2026</b></span><span data-i18n="footerLine">CONSISTENCY OVER PERFECTION.</span></footer>
+    </main>
+  </div>
+
+  <div id="exerciseTimer" class="exercise-timer hidden">
+    <div class="timer-header">
+      <strong id="timerExerciseName" data-i18n="exercise">Exercise</strong>
+      <button id="closeTimer" class="icon-button">✕</button>
+    </div>
+    <div class="big-timer" id="bigTimerDisplay">00:00</div>
+    <div class="timer-controls">
+      <button id="timerStartPause" class="primary-btn" data-i18n="start">Start</button>
+      <button id="timerReset" class="outline-btn" data-i18n="reset">Reset</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
